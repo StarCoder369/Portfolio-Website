@@ -22,6 +22,9 @@ body {
 }
 
 .top-bar {
+  position: fixed;
+  left: 100px;
+  right: 100px;
   background-color: #414141;
   outline: 2px solid rgb(255, 255, 255);
   margin-left: 100px;
@@ -62,6 +65,13 @@ body {
   font-size: 15px;
   text-transform: uppercase;
   position: relative;
+  display: inline-block;
+  transition: scale 0.1s ease;
+}
+
+.nav-links a:active {
+  scale: 0.95;
+  color: #888;
 }
 
 /* This is when not hovering */
@@ -74,7 +84,7 @@ body {
   bottom: -5px;
   left: 0;
 
-  scale: 0 0;
+  scale: 0 1;
   translate: 0 2px;
 
   transform-origin: center;
@@ -82,9 +92,9 @@ body {
   opacity: 0;
 
   transition:
-    scale 0.3s ease,
-    translate 0.3s ease,
-    opacity 0.3s ease;
+    scale 0.2s ease,
+    translate 0.2s ease,
+    opacity 0.2s ease;
 }
 
 /* This is when hovering */
@@ -95,12 +105,13 @@ body {
   opacity: 1;
 
   transition:
-    scale 0.3s ease,
+    scale 0.2s ease,
     /* The translate 0s is so it instantly goes to normal underline position when hovered */
     translate 0s,
     opacity 0s ease;
 }
 
-.nav-links a:hover {
+.nav-links a:hover:not(:active) {
+  transition: 0.2s ease;
   color: #adadad;
 }
