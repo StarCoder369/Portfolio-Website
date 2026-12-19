@@ -30,7 +30,7 @@ document.querySelectorAll(".nav-links a").forEach((link) => {
 const soundToggle = document.querySelector("#sound-toggle");
 
 function updateSoundToggle() {
-  soundToggle.textContent = soundsEnabled ? "Sounds: ON" : "Sounds: OFF";
+  soundToggle.textContent = soundsEnabled ? "SOUNDS: ON" : "SOUNDS: OFF";
 }
 
 soundToggle.addEventListener("click", () => {
