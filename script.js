@@ -5,7 +5,7 @@ hoverSound.volume = 0.01;
 clickSound.volume = 0.1;
 
 // Makes it so sound settings are remembered.
-let soundsEnabled = localStorage.getItem("soundsEnabled") !== "false";
+let soundsEnabled = localStorage.getItem("soundsEnabled") !== "true";
 
 // Play sound function
 function playSound(sound) {

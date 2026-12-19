@@ -115,3 +115,24 @@ body {
   transition: 0.2s ease;
   color: #adadad;
 }
+
+#sound-toggle {
+  background-color: rgb(225, 225, 225);
+  border-radius: 10px;
+  border: solid;
+  border-width: 2px;
+  border-color: black;
+  padding: 3px 7px;
+  transition: 0.2s ease;
+}
+
+#sound-toggle:hover:not(:active) {
+  background-color: #b6b5b5;
+  transform: scale(0.97);
+  box-shadow: 0 5px 5px rgba(0, 0, 0, 0.5);
+}
+
+#sound-toggle:active {
+  background-color: #6f6f6f;
+  transform: scale(0.9);
+}
