@@ -4,6 +4,7 @@
   --bg-color: #303131;
 }
 
+/* Fonts */
 @font-face {
   font-family: "Phantom Sans";
   src: url("fonts/Phantom-Sans/PhantomSansLight.woff2") format("woff2");
@@ -44,70 +45,92 @@
   font-display: swap;
 }
 
+/* General */
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
 body {
   min-height: 100vh;
   background-color: var(--bg-color);
+
   background-size: var(--grid-size) var(--grid-size);
   background-image:
     linear-gradient(to right, var(--line-color) 1px, transparent 1px),
     linear-gradient(to bottom, var(--line-color) 1px, transparent 1px);
-  font-family: "Phantom Sans";
+
+  font-family: "Phantom Sans", sans-serif;
+  color: rgb(224, 221, 221);
+
+  margin: 0;
   padding: 20px;
 }
 
-.hero {
-  text-align: center;
-  color: rgb(224, 221, 221);
-  font-size: 50px;
-}
-
+/* Navigation */
 .top-bar {
   position: fixed;
-  left: 100px;
-  right: 100px;
-  background-color: #393939;
-  outline: 2px solid rgb(255, 255, 255);
-  margin-left: 100px;
-  margin-right: 100px;
-  margin-top: -15px;
-  padding: 5px 5px 5px 10px;
-  border-radius: 1px;
+  z-index: 1000;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: calc(100% - 80px);
+  max-width: 1250px;
+
+  background: rgba(35, 36, 36, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+
+  padding: 5px 20px;
+
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
 }
 
 .nav-bar {
   display: flex;
   align-items: center;
+  justify-content: center;
 }
 
 .nav-links {
   list-style: none;
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  justify-content: center;
+
+  gap: 2rem;
+
   margin: 0;
   padding: 10px;
 }
 
 .nav-links .logo-text {
-  font-family: "Phantom Sans", monospace;
   color: white;
   font-weight: 700;
-  text-decoration: none;
-  font-size: 23px;
-  transition: color 0.3s ease;
+  font-size: 21px;
   text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
+/* Navigation links */
 .nav-links a {
-  color: white;
-  font-family: "Phantom Sans", monospace;
-  font-weight: 500;
+  color: #d1d1d1;
+  font-weight: 400;
   text-decoration: none;
-  font-size: 18px;
+  font-size: 15px;
   text-transform: uppercase;
+  letter-spacing: 0.5px;
+
   position: relative;
   display: inline-block;
-  transition: scale 0.1s ease;
+
+  transition:
+    scale 0.1s ease,
+    color 0.2s ease;
 }
 
 .nav-links a:active {
@@ -115,13 +138,16 @@ body {
   color: #888;
 }
 
-/* This is when not hovering */
+/* Underline animation - unchanged */
 .nav-links a::after {
   content: "";
   position: absolute;
+
   width: 100%;
   height: 2px;
+
   background-color: #c0c0c0;
+
   bottom: -5px;
   left: 0;
 
@@ -129,7 +155,6 @@ body {
   translate: 0 2px;
 
   transform-origin: center;
-
   opacity: 0;
 
   transition:
@@ -138,43 +163,331 @@ body {
     opacity 0.2s ease;
 }
 
-/* This is when hovering */
 .nav-links a:hover::after {
   scale: 1 1;
   translate: 0 0;
-
   opacity: 1;
 
   transition:
     scale 0.2s ease,
-    /* The translate 0s is so it instantly goes to normal underline position when hovered */
     translate 0s,
     opacity 0s ease;
 }
 
 .nav-links a:hover:not(:active) {
-  transition: 0.2s ease;
   color: #adadad;
+  transition: 0.2s ease;
 }
 
+/* Sound toggle */
 #sound-toggle {
-  background-color: #323232;
-  color: white;
-  border-radius: 1px;
-  border: solid;
-  border-width: 1px;
-  border-color: rgb(255, 255, 255);
-  padding: 5px 10px;
+  background-color: rgba(255, 255, 255, 0.03);
+  color: #d1d1d1;
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 3px;
+
+  padding: 7px 12px;
+
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+
+  cursor: pointer;
+
   transition: 0.2s ease;
 }
 
 #sound-toggle:hover:not(:active) {
-  background-color: #454545;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.6);
+
   transform: scale(0.97);
-  box-shadow: 0 5px 5px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
 }
 
 #sound-toggle:active {
-  background-color: #393939;
+  background-color: rgba(255, 255, 255, 0.05);
   transform: scale(0.95) translate(0, 1px);
+}
+
+/* Hero section */
+.hero {
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 60px;
+
+  padding: 100px 8%;
+}
+
+/* Profile picture */
+.profile-pic {
+  width: 300px;
+  height: 300px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  overflow: hidden;
+
+  background-color: #454545;
+  border: 3px solid #777;
+
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.3);
+}
+
+.profile-pic img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  display: block;
+}
+
+/* Hero text */
+.hero-text {
+  max-width: 650px;
+}
+
+.hero-text h1 {
+  font-size: clamp(40px, 5vw, 75px);
+  font-weight: 700;
+
+  margin: 0;
+  color: rgb(224, 221, 221);
+}
+
+.hero-text p {
+  font-size: 25px;
+  font-weight: 300;
+  margin-top: 15px;
+}
+
+.hero-text .hero-description {
+  font-size: 18px;
+  color: #aaa;
+  line-height: 1.6;
+}
+
+/* Other sections */
+.content-section {
+  min-height: 65vh;
+
+  max-width: 1100px;
+  margin: 0 auto;
+
+  padding: 120px 40px;
+  scroll-margin-top: 80px;
+}
+
+.content-section h2 {
+  font-size: 42px;
+  font-weight: 700;
+
+  margin-bottom: 25px;
+}
+
+.content-section p {
+  font-size: 19px;
+  color: #bdbdbd;
+  line-height: 1.7;
+}
+
+/* Project cards */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+
+  margin-top: 40px;
+}
+
+.project-card {
+  background-color: #393939;
+  border: 1px solid #777;
+
+  padding: 30px;
+  min-height: 180px;
+
+  transition: 0.2s ease;
+}
+
+.project-card:hover {
+  background-color: #444;
+  transform: translateY(-5px);
+  border-color: white;
+  box-shadow: 0 15px 10px rgba(0, 0, 0, 0.4);
+}
+
+.project-card h3 {
+  font-size: 23px;
+}
+
+.project-card p {
+  font-size: 16px;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #888;
+  border-top: 1px solid #555;
+}
+
+/* Responsive layout */
+@media (max-width: 850px) {
+  .top-bar {
+    width: calc(100% - 30px);
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+  }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    gap: 35px;
+    padding-top: 150px;
+  }
+
+  .profile-pic {
+    width: 220px;
+    height: 220px;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  body {
+    padding: 10px;
+  }
+
+  .nav-links {
+    gap: 10px;
+  }
+
+  .nav-links .logo-text {
+    font-size: 18px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
+
+  .hero-text h1 {
+    font-size: 38px;
+  }
+
+  .content-section {
+    padding: 90px 15px;
+  }
+
+  .content-section h2 {
+    font-size: 32px;
+  }
+}
+
+/* Project panels */
+.project-card {
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  color: white;
+  cursor: pointer;
+
+  background-color: #393939;
+  border: 1px solid #777;
+  padding: 25px;
+}
+
+.project-card h3 {
+  margin-top: 0;
+}
+
+.project-card p {
+  font-size: 15px;
+}
+
+/* Popup background */
+.popup-overlay {
+  display: none;
+
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+
+  background: rgba(0, 0, 0, 0.75);
+
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+}
+
+/* Visible popup */
+.popup-overlay.active {
+  display: flex;
+}
+
+/* Popup window */
+.popup {
+  position: relative;
+
+  width: 100%;
+  max-width: 800px;
+  max-height: 85vh;
+
+  overflow-y: auto;
+
+  background-color: #303131;
+  border: 1px solid #777;
+
+  padding: 40px;
+}
+
+/* Close button */
+.popup-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+
+  background: rgba(135, 135, 135, 0.15);
+  border-radius: 5px;
+  border: none;
+
+  color: white;
+  font-size: 30px;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.popup-close:hover {
+  transform: scale(1.05);
+  box-shadow: #303131;
+}
+
+/* Popup sections */
+.popup-section {
+  margin-top: 35px;
+}
+
+/* Prevent background scrolling */
+body.popup-open {
+  overflow: hidden;
 }
