@@ -491,3 +491,103 @@ footer {
 body.popup-open {
   overflow: hidden;
 }
+
+/* =====================================
+   PROJECT CARD CONTENT
+===================================== */
+
+.project-card {
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  color: white;
+  cursor: pointer;
+}
+
+.project-card h3 {
+  margin-top: 0;
+}
+
+.project-card p {
+  font-size: 15px;
+}
+
+.panel-section {
+  margin-top: 20px;
+}
+
+.panel-section h4 {
+  font-size: 14px;
+  color: #aaa;
+  margin-bottom: 5px;
+}
+
+.panel-section p {
+  margin-top: 5px;
+  color: #d1d1d1;
+}
+
+/* =====================================
+   SECTION HEADING & SHOW ALL
+===================================== */
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.section-heading h2 {
+  margin-bottom: 15px;
+}
+
+.section-heading p {
+  margin-top: 0;
+}
+
+/* Show All button */
+
+.show-all {
+  flex-shrink: 0;
+
+  color: #c5c5c5;
+  text-decoration: none;
+
+  font-size: 13px;
+  letter-spacing: 1px;
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 12px 18px;
+
+  transition: 0.2s ease;
+}
+
+.show-all span {
+  display: inline-block;
+  margin-left: 8px;
+
+  transition: transform 0.2s ease;
+}
+
+.show-all:hover {
+  color: white;
+  border-color: white;
+
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+.show-all:hover span {
+  transform: translateX(4px);
+}
+
+@media (max-width: 600px) {
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .show-all {
+    margin-top: 5px;
+  }
+}
